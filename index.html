@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aegis Academy - Student Management Dashboard</title>
+  <!-- Link stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- ==========================================
+         SIDEBAR NAVIGATION
+         ========================================== -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <!-- Graduation Cap SVG Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+          </div>
+          <span class="logo-text">Aegis Academy</span>
+        </div>
+        <button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle Sidebar">
+          <!-- Chevron Left SVG -->
+          <svg id="toggle-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <ul>
+          <li class="menu-item active" data-tab="dashboard">
+            <a href="#dashboard">
+              <span class="menu-item-icon">
+                <!-- Home/Dashboard icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+              </span>
+              <span class="menu-item-text">Dashboard</span>
+            </a>
+          </li>
+          <li class="menu-item" data-tab="students">
+            <a href="#students">
+              <span class="menu-item-icon">
+                <!-- Users/Students icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </span>
+              <span class="menu-item-text">Students</span>
+            </a>
+          </li>
+          <li class="menu-item" data-tab="courses">
+            <a href="#courses">
+              <span class="menu-item-icon">
+                <!-- BookOpen/Courses icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              </span>
+              <span class="menu-item-text">Courses</span>
+            </a>
+          </li>
+          <li class="menu-item" data-tab="reports">
+            <a href="#reports">
+              <span class="menu-item-icon">
+                <!-- BarChart/Reports icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              </span>
+              <span class="menu-item-text">Reports</span>
+            </a>
+          </li>
+          <li class="menu-item" data-tab="settings">
+            <a href="#settings">
+              <span class="menu-item-icon">
+                <!-- Settings icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              </span>
+              <span class="menu-item-text">Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-quick-profile">
+          <img src="assets/avatar.png" alt="Admin Profile" class="user-avatar-sm" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
+          <div class="user-info-sm">
+            <span class="user-name-sm">Sai Chippa</span>
+            <span class="user-role-sm">Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==========================================
+         MAIN CONTENT AREA
+         ========================================== -->
+    <main class="main-content">
+      
+      <!-- Top header with search and status -->
+      <header class="top-header">
+        <div class="header-title-section">
+          <h1 id="page-title">Dashboard Overview</h1>
+          <p id="page-subtitle">Welcome back, Admin. Here's your school summary.</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="search-box-wrapper" id="global-search-wrapper">
+            <input type="text" class="search-input" id="table-search" placeholder="Search student by name, ID or email...">
+            <!-- Search Icon -->
+            <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+
+          <div class="header-controls">
+            <!-- Notifications Btn -->
+            <button class="header-icon-btn" id="notif-btn" aria-label="Notifications">
+              <span class="notification-badge"></span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </button>
+            
+            <!-- Quick Profile Dropdown -->
+            <div class="profile-dropdown-trigger" id="profile-dropdown-btn">
+              <img src="assets/avatar.png" alt="Admin Profile" class="profile-avatar-trigger" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main content body - Scrollable -->
+      <section class="content-body">
+
+        <!-- ==========================================
+             PANEL: DASHBOARD (OVERVIEW)
+             ========================================== -->
+        <div class="tab-panel active" id="panel-dashboard">
+          
+          <!-- Quick stats grid -->
+          <div class="stats-grid">
+            
+            <div class="glass-panel stat-card indigo">
+              <div class="stat-card-content">
+                <div class="stat-info">
+                  <span class="stat-label">Total Students</span>
+                  <span class="stat-value" id="stat-total-students">0</span>
+                  <span class="stat-trend trend-up">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    <span>12% this term</span>
+                  </span>
+                </div>
+                <div class="stat-icon-wrapper">
+                  <!-- User icons SVG -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel stat-card cyan">
+              <div class="stat-card-content">
+                <div class="stat-info">
+                  <span class="stat-label">Active Courses</span>
+                  <span class="stat-value" id="stat-active-courses">5</span>
+                  <span class="stat-trend trend-up">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    <span>Stable</span>
+                  </span>
+                </div>
+                <div class="stat-icon-wrapper">
+                  <!-- Book open SVG -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel stat-card emerald">
+              <div class="stat-card-content">
+                <div class="stat-info">
+                  <span class="stat-label">Graduation Rate</span>
+                  <span class="stat-value" id="stat-grad-rate">94.8%</span>
+                  <span class="stat-trend trend-up">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    <span>+1.2% year-on-year</span>
+                  </span>
+                </div>
+                <div class="stat-icon-wrapper">
+                  <!-- Award/Graduation icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel stat-card amber">
+              <div class="stat-card-content">
+                <div class="stat-info">
+                  <span class="stat-label">Average Attendance</span>
+                  <span class="stat-value" id="stat-attendance">91.4%</span>
+                  <span class="stat-trend trend-down">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    <span>-0.5% this month</span>
+                  </span>
+                </div>
+                <div class="stat-icon-wrapper">
+                  <!-- Activity icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Secondary Grid -->
+          <div class="dashboard-grid">
+            
+            <!-- Left panel: Registration Trends -->
+            <div class="glass-panel">
+              <div class="dashboard-panel-header">
+                <h3>Enrollment Trends</h3>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Current Academic Year</span>
+              </div>
+              <div class="chart-container">
+                <!-- Dashed horizontal helper lines -->
+                <div class="chart-grid-line line-25"></div>
+                <div class="chart-grid-line line-50"></div>
+                <div class="chart-grid-line line-75"></div>
+                <div class="chart-grid-line line-100"></div>
+
+                <!-- Custom Bar charts styled in CSS and customized dynamically -->
+                <div class="chart-bar-wrapper">
+                  <div class="chart-tooltip">120 Students</div>
+                  <div class="chart-bar-container">
+                    <div class="chart-bar-fill" style="height: 48%;"></div>
+                  </div>
+                  <span class="chart-bar-label">Jan-Feb</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                  <div class="chart-tooltip">165 Students</div>
+                  <div class="chart-bar-container">
+                    <div class="chart-bar-fill" style="height: 66%;"></div>
+                  </div>
+                  <span class="chart-bar-label">Mar-Apr</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                  <div class="chart-tooltip">220 Students</div>
+                  <div class="chart-bar-container">
+                    <div class="chart-bar-fill" style="height: 88%;"></div>
+                  </div>
+                  <span class="chart-bar-label">May-Jun</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                  <div class="chart-tooltip">190 Students</div>
+                  <div class="chart-bar-container">
+                    <div class="chart-bar-fill" style="height: 76%;"></div>
+                  </div>
+                  <span class="chart-bar-label">Jul-Aug</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                  <div class="chart-tooltip">250 Students</div>
+                  <div class="chart-bar-container">
+                    <div class="chart-bar-fill" style="height: 100%;"></div>
+                  </div>
+                  <span class="chart-bar-label">Sep-Oct</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                  <div class="chart-tooltip">140 Students</div>
+                  <div class="chart-bar-container">
+                    <div class="chart-bar-fill" style="height: 56%;"></div>
+                  </div>
+                  <span class="chart-bar-label">Nov-Dec</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right panel: Recent actions log -->
+            <div class="glass-panel">
+              <div class="dashboard-panel-header">
+                <h3>Recent Activities</h3>
+                <button class="dashboard-panel-link" id="clear-activity-log">Clear</button>
+              </div>
+              <div class="activity-list" id="activity-log-container">
+                <!-- Filled dynamically by JavaScript -->
+                <div class="empty-state" style="padding: 24px 0;">
+                  <span class="empty-state-icon" style="font-size: 1.8rem;">🔔</span>
+                  <p class="empty-state-title" style="font-size: 0.95rem;">No recent activities</p>
+                  <p class="empty-state-desc" style="font-size: 0.78rem;">Actions like adding, editing, or deleting students will log here.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ==========================================
+             PANEL: STUDENTS (MAIN TABLE VIEW)
+             ========================================== -->
+        <div class="tab-panel" id="panel-students">
+          
+          <!-- Filters & Add row -->
+          <div class="table-actions-row">
+            
+            <div class="filters-wrapper">
+              <!-- Filter by Course -->
+              <select class="filter-select" id="filter-course">
+                <option value="all">All Courses</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Cyber Security">Cyber Security</option>
+                <option value="Software Engineering">Software Engineering</option>
+                <option value="AI & Robotics">AI & Robotics</option>
+              </select>
+
+              <!-- Filter by Status -->
+              <select class="filter-select" id="filter-status">
+                <option value="all">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="suspended">Suspended</option>
+                <option value="graduated">Graduated</option>
+              </select>
+            </div>
+
+            <!-- Add student button -->
+            <button class="btn btn-primary" id="open-add-modal-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>Add Student</span>
+            </button>
+
+          </div>
+
+          <!-- Glassmorphic Student Table -->
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Student Name</th>
+                  <th>Course</th>
+                  <th>Email</th>
+                  <th>Status</th>
+                  <th style="width: 100px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="student-table-body">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+            
+            <!-- Empty state for search filter -->
+            <div class="empty-state" id="table-empty-state" style="display: none;">
+              <span class="empty-state-icon">🔍</span>
+              <h4 class="empty-state-title">No Students Found</h4>
+              <p class="empty-state-desc">We couldn't find any student matches for your search or filters. Try adjusting your query.</p>
+            </div>
+          </div>
+
+          <!-- Pagination elements -->
+          <div class="pagination-row">
+            <span class="pagination-info" id="pagination-info-text">Showing 0 to 0 of 0 entries</span>
+            <div class="pagination-controls">
+              <button class="pagination-btn" id="prev-page-btn" aria-label="Previous Page">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button class="pagination-btn" id="next-page-btn" aria-label="Next Page">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ==========================================
+             PANEL: COURSES
+             ========================================== -->
+        <div class="tab-panel" id="panel-courses">
+          <div class="courses-grid" id="courses-container">
+            <!-- Dynamic course cards generated via javascript -->
+          </div>
+        </div>
+
+        <!-- ==========================================
+             PANEL: REPORTS
+             ========================================== -->
+        <div class="tab-panel" id="panel-reports">
+          
+          <div class="reports-layout">
+            
+            <!-- Report 1: Performance by Course -->
+            <div class="glass-panel" style="margin-bottom: 24px;">
+              <div class="dashboard-panel-header">
+                <h3>Student Status Distribution</h3>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 10px;">
+                <!-- Customized HTML/CSS Bar elements representation of data -->
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom: 6px;">
+                    <span>Active Students</span>
+                    <span id="report-active-pct">0%</span>
+                  </div>
+                  <div style="height: 10px; background: rgba(255,255,255,0.03); border-radius: 5px; overflow: hidden;">
+                    <div id="report-active-bar" style="height:100%; background: var(--color-success); width:0%; transition: width 0.8s ease;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom: 6px;">
+                    <span>Graduated Alumni</span>
+                    <span id="report-graduated-pct">0%</span>
+                  </div>
+                  <div style="height: 10px; background: rgba(255,255,255,0.03); border-radius: 5px; overflow: hidden;">
+                    <div id="report-graduated-bar" style="height:100%; background: var(--color-info); width:0%; transition: width 0.8s ease;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom: 6px;">
+                    <span>Inactive Students</span>
+                    <span id="report-inactive-pct">0%</span>
+                  </div>
+                  <div style="height: 10px; background: rgba(255,255,255,0.03); border-radius: 5px; overflow: hidden;">
+                    <div id="report-inactive-bar" style="height:100%; background: var(--color-warning); width:0%; transition: width 0.8s ease;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom: 6px;">
+                    <span>Suspended</span>
+                    <span id="report-suspended-pct">0%</span>
+                  </div>
+                  <div style="height: 10px; background: rgba(255,255,255,0.03); border-radius: 5px; overflow: hidden;">
+                    <div id="report-suspended-bar" style="height:100%; background: var(--color-danger); width:0%; transition: width 0.8s ease;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Report 2: Grade distribution Overview -->
+            <div class="glass-panel" style="margin-bottom: 24px;">
+              <div class="dashboard-panel-header">
+                <h3>Academic Performance Index</h3>
+              </div>
+              <div style="text-align: center; padding: 20px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                <svg width="120" height="120" viewBox="0 0 36 36" style="transform: rotate(-90deg);">
+                  <!-- SVG circular progress track -->
+                  <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2.5"></circle>
+                  <circle cx="18" cy="18" r="16" fill="none" stroke="url(#accent-gradient)" stroke-dasharray="100" stroke-dashoffset="15" stroke-width="2.5" stroke-linecap="round"></circle>
+                  <defs>
+                    <linearGradient id="accent-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="var(--color-primary)" />
+                      <stop offset="100%" stop-color="var(--color-accent)" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div style="margin-top: 14px;">
+                  <span style="font-size: 1.8rem; font-weight: 800; color: var(--text-primary);">A- (3.62)</span>
+                  <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px;">Average GPA across all enrolled departments</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Academic departments checklist table representation -->
+          <div class="glass-panel">
+            <div class="dashboard-panel-header">
+              <h3>Departmental Enrollment Load</h3>
+            </div>
+            <table class="custom-table" style="margin-top: 10px;">
+              <thead>
+                <tr>
+                  <th>Department</th>
+                  <th>Faculty Head</th>
+                  <th>Current Students</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="department-list-body">
+                <!-- Populated programmatically -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- ==========================================
+             PANEL: SETTINGS
+             ========================================== -->
+        <div class="tab-panel" id="panel-settings">
+          
+          <div class="settings-grid">
+            
+            <div class="glass-panel">
+              <h3 class="settings-card-title">General Preferences</h3>
+              
+              <div class="form-group">
+                <label class="form-label" for="setting-school-name">Institution Name</label>
+                <input type="text" class="form-input" id="setting-school-name" value="Aegis Academy of Technology">
+              </div>
+
+              <div class="form-group-grid" style="margin-top: 20px;">
+                <div class="form-group">
+                  <label class="form-label" for="setting-items-per-page">Default Student Page Size</label>
+                  <select class="form-input" id="setting-items-per-page">
+                    <option value="5" selected>5 Students</option>
+                    <option value="10">10 Students</option>
+                    <option value="15">15 Students</option>
+                    <option value="20">20 Students</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="setting-accent-theme">Accent Design Palette</label>
+                  <select class="form-input" id="setting-accent-theme">
+                    <option value="indigo-cyan">Indigo Cyber (Default)</option>
+                    <option value="purple-pink">Neon Orchid</option>
+                    <option value="emerald-green">Cyberpunk Jade</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel">
+              <h3 class="settings-card-title" style="color: var(--color-danger); border-bottom-color: rgba(239, 68, 68, 0.15)">Danger Zone</h3>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.5;">
+                Performing a database reset will clear all custom students currently stored in your browser's LocalStorage and restore original mock data.
+              </p>
+              <button class="btn btn-outline" id="btn-reset-db" style="color: var(--color-danger); border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.03);">
+                Reset System Database
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ==========================================
+       MODAL: ADD / EDIT STUDENT
+       ========================================== -->
+  <div class="modal-overlay" id="student-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title-text">Add Student Profile</h3>
+        <button class="modal-close-btn" id="close-modal-btn" aria-label="Close Dialog">
+          <!-- Close SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="student-form">
+        <div class="modal-body">
+          <!-- Hidden Student Id for Edit operations -->
+          <input type="hidden" id="student-id-field">
+
+          <div class="form-group">
+            <label class="form-label" for="student-name-input">Full Name</label>
+            <input type="text" class="form-input" id="student-name-input" placeholder="e.g. Liam Vance" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="student-email-input">Email Address</label>
+            <input type="email" class="form-input" id="student-email-input" placeholder="e.g. liam.vance@aegis.edu" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="student-course-input">Enrolled Program</label>
+            <select class="form-input" id="student-course-input" required>
+              <option value="" disabled selected>Select a program...</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Cyber Security">Cyber Security</option>
+              <option value="Software Engineering">Software Engineering</option>
+              <option value="AI & Robotics">AI & Robotics</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="student-status-input">Enrolled Status</label>
+            <select class="form-input" id="student-status-input" required>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="suspended">Suspended</option>
+              <option value="graduated">Graduated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-student-btn">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       TOAST NOTIFICATION CONTAINER
+       ========================================== -->
+  <div class="toast-container" id="toast-root"></div>
+
+  <!-- Link script -->
+  <script src="script.js"></script>
+</body>
+</html>
